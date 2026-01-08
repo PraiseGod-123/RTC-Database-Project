@@ -1,0 +1,80 @@
+/* 
+ * RTC Website Header Menu CSS
+ * This CSS ensures consistent hamburger menu styling across all pages
+ */
+
+/* Only apply hamburger styles in mobile view */
+@media (max-width: 768px) {
+    /* Show hamburger on mobile and ensure proper styling */
+    .hamburger {
+        display: block !important;
+        cursor: pointer;
+        width: 30px;
+        height: 24px;
+        position: relative;
+        z-index: 1001;
+        margin: 0;
+    }
+    
+    /* Style the three lines */
+    .hamburger span {
+        display: block !important;
+        position: absolute;
+        height: 3px;
+        width: 100%;
+        background-color: #ffffff;
+        border-radius: 3px;
+        opacity: 1;
+        left: 0;
+        transition: .25s ease-in-out;
+    }
+    
+    /* Position each line */
+    .hamburger span:nth-child(1) {
+        top: 0;
+    }
+    
+    .hamburger span:nth-child(2) {
+        top: 10px;
+    }
+    
+    .hamburger span:nth-child(3) {
+        top: 20px;
+    }
+    
+    /* Animation when active - transform to X */
+    .hamburger.active span:nth-child(1) {
+        top: 10px;
+        transform: rotate(45deg);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        top: 10px;
+        transform: rotate(-45deg);
+    }
+    
+    /* Mobile menu styles */
+    .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background-color: #0a2463;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition: all 0.4s ease;
+        z-index: 1000;
+    }
+    
+    /* When menu is active, show it */
+    .menu.active {
+        right: 0;
+    }
+}
